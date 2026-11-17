@@ -1,1 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2c1810">
+
+<title>Tarot de Marseille × Ba Gua × Wu Xing</title>
+
+<meta
+  name="description"
+  content="Correspondances entre les 22 arcanes majeures du Tarot de Marseille, les huit trigrammes du Ba Gua, les cinq mouvements du Wu Xing et le Tao."
+>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --parchment: #f6edd7;
+  --paper: #fff9e9;
+  --brown: #2c1810;
+  --red: #7a0000;
+  --gold: #9b7d2e;
+  --light-gold: #d4af37;
+  --muted: #7a5c2e;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  color: var(--brown);
+  font-family: Georgia, "Times New Roman", serif;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(255, 235, 185, 0.7),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(184, 145, 70, 0.28),
+      transparent 55%
+    ),
+    #eadbbd;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 22px;
+
+  background: rgba(255, 249, 233, 0.94);
+  border: 3px double var(--gold);
+
+  box-shadow:
+    0 12px 45px rgba(65, 38, 8, 0.24),
+    inset 0 0 60px rgba(180, 135, 45, 0.08);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+h1 {
+  color: var(--red);
+  font-size: clamp(1.65rem, 5vw, 2.65rem);
+  line-height: 1.2;
+  margin-bottom: 9px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.intro {
+  max-width: 760px;
+  margin: 18px auto 0;
+  color: #523518;
+  line-height: 1.7;
+}
+
+.context-panel {
+  display: none;
+  margin: 0 auto 26px;
+  padding: 18px;
+
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(212, 175, 55, 0.13),
+      rgba(122, 0, 0, 0.05)
+    );
+}
+
+.context-panel.visible {
+  display: block;
+}
+
+.context-title {
+  color: var(--red);
+  font-weight: bold;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.context-hexagrams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.context-card {
+  padding: 14px;
+  border: 1px solid rgba(155, 125, 46, 0.35);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.context-symbol {
+  color: #5c3a10;
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.context-number {
+  margin: 7px 0;
+  color: var(--red);
+  font-weight: bold;
+}
+
+.context-trigrams {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.section {
+  margin-top: 30px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--red);
+  margin-bottom: 7px;
+  font-size: 1.45rem;
+}
+
+.section-text {
+  max-width: 740px;
+  margin: 0 auto 17px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.65;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  position: relative;
+  min-height: 195px;
+  padding: 16px 14px;
+
+  border: 1px solid rgba(155, 125, 46, 0.4);
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.75),
+      rgba(236, 218, 177, 0.45)
+    );
+
+  text-align: center;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--light-gold);
+  box-shadow: 0 8px 24px rgba(75, 45, 12, 0.16);
+}
+
+.card.match {
+  border: 3px solid var(--light-gold);
+  box-shadow:
+    0 0 0 3px rgba(212, 175, 55, 0.18),
+    0 10px 28px rgba(95, 60, 10, 0.22);
+}
+
+.match-label {
+  display: none;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+
+  padding: 3px 7px;
+  border-radius: 12px;
+
+  background: var(--red);
+  color: #fff8e5;
+
+  font-size: 0.68rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.card.match .match-label {
+  display: inline-block;
+}
+
+.card-symbol {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #5c3a10;
+  font-size: 3.3rem;
+  line-height: 1;
+}
+
+.card-number {
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  margin-top: 7px;
+}
+
+.card-name {
+  color: var(--red);
+  font-size: 1.12rem;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.card-principle {
+  margin-top: 10px;
+  color: #5c3a10;
+  font-weight: bold;
+}
+
+.card-detail {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.tao-card {
+  max-width: 560px;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.tao-card .card-symbol {
+  font-size: 4.4rem;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 11px;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(155, 125, 46, 0.4);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 11px 18px;
+
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+
+  color: var(--red);
+  background: rgba(155, 125, 46, 0.06);
+
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav-link:hover {
+  color: #fff9e9;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.note {
+  margin-top: 24px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 10px 8px 28px;
+  }
+
+  .page {
+    padding: 22px 13px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .card {
+    min-height: 180px;
+    padding: 13px 8px;
+  }
+
+  .card-symbol {
+    font-size: 2.7rem;
+  }
+
+  .card-name {
+    font-size: 0.95rem;
+  }
+
+  .card-detail {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <header>
+    <h1>Tarot de Marseille × Pensée chinoise</h1>
+
+    <p class="subtitle">
+      Les 22 arcanes majeures, les huit trigrammes,
+      les cinq mouvements et le Tao
+    </p>
+
+    <p class="intro">
+      Cette page présente les correspondances symboliques utilisées
+      par la Table périodique des hexagrammes et par l’Oracle Yi Ching.
+      Les huit premières arcanes majeures demeurent associées aux
+      huit hexagrammes purs dans la table. Les quatorze autres arcanes
+      forment ici un second ensemble : huit trigrammes, cinq mouvements
+      et le Tao comme principe englobant.
+    </p>
+  </header>
+
+  <!-- Contexte reçu de la table ou de l'oracle -->
+  <section class="context-panel" id="contextPanel">
+    <div class="context-title">Correspondance avec l’hexagramme consulté</div>
+    <div class="context-hexagrams" id="contextHexagrams"></div>
+  </section>
+
+  <!-- BA GUA -->
+  <section class="section">
+    <h2 class="section-title">Les huit trigrammes du Ba Gua</h2>
+
+    <p class="section-text">
+      Chaque lame représente ici la manifestation symbolique
+      de l’un des huit trigrammes fondamentaux.
+    </p>
+
+    <div class="cards" id="baguaCards"></div>
+  </section>
+
+  <!-- WU XING -->
+  <section class="section">
+    <h2 class="section-title">Les cinq mouvements du Wu Xing</h2>
+
+    <p class="section-text">
+      Les arcanes IX à XIII expriment les cinq mouvements :
+      Métal, Terre, Bois, Eau et Feu.
+    </p>
+
+    <div class="cards" id="wuxingCards"></div>
+  </section>
+
+  <!-- TAO -->
+  <section class="section">
+    <h2 class="section-title">Le principe englobant</h2>
+
+    <p class="section-text">
+      Le Monde n’est pas placé comme un élément supplémentaire.
+      Il représente le Tao, principe qui contient et met en relation
+      l’ensemble du système.
+    </p>
+
+    <div id="taoCard"></div>
+  </section>
+
+  <nav class="navigation">
+    <a
+      class="nav-link"
+      id="tableLink"
+      href="https://albator-78.github.io/modalyiking/"
+    >
+      ☯ Table périodique
+    </a>
+
+    <a
+      class="nav-link"
+      id="oracleLink"
+      href="https://albator-78.github.io/oracle-complet-yiking/"
+    >
+      🔮 Oracle Yi Ching
+    </a>
+  </nav>
+
+  <p class="note">
+    Correspondances Tarot : Arnauld de Beaugency.
+    Le Tao est présenté comme principe englobant et non comme
+    un sixième mouvement.
+  </p>
+
+</main>
+
+<script>
+// ─── ADRESSES DES TROIS PAGES ────────────────────────────────────────────────
+
+const TABLE_URL =
+  'https://albator-78.github.io/modalyiking/';
+
+const ORACLE_URL =
+  'https://albator-78.github.io/oracle-complet-yiking/';
+
+
+// ─── DONNÉES DES 14 ARCANES ─────────────────────────────────────────────────
+
+const BAGUA_ARCANES = [
+  {
+    numero: 'Le Mat',
+    lame: 'Le Mat',
+    principe: 'Ciel',
+    symbole: '☰',
+    chinois: 'Qián',
+    index: 7,
+    detail: 'Force créatrice, mouvement et origine'
+  },
+  {
+    numero: 'XIV',
+    lame: 'Tempérance',
+    principe: 'Terre',
+    symbole: '☷',
+    chinois: 'Kūn',
+    index: 0,
+    detail: 'Réceptivité, union et transformation'
+  },
+  {
+    numero: 'XV',
+    lame: 'Le Diable',
+    principe: 'Montagne',
+    symbole: '☶',
+    chinois: 'Gèn',
+    index: 1,
+    detail: 'Arrêt, densité et puissance contenue'
+  },
+  {
+    numero: 'XVI',
+    lame: 'La Maison Dieu',
+    principe: 'Tonnerre',
+    symbole: '☳',
+    chinois: 'Zhèn',
+    index: 4,
+    detail: 'Choc, ébranlement et réveil'
+  },
+  {
+    numero: 'XVII',
+    lame: 'L’Étoile',
+    principe: 'Lac',
+    symbole: '☱',
+    chinois: 'Duì',
+    index: 6,
+    detail: 'Joie, ouverture et échange'
+  },
+  {
+    numero: 'XVIII',
+    lame: 'La Lune',
+    principe: 'Eau',
+    symbole: '☵',
+    chinois: 'Kǎn',
+    index: 2,
+    detail: 'Profondeur, passage et inconscient'
+  },
+  {
+    numero: 'XIX',
+    lame: 'Le Soleil',
+    principe: 'Feu',
+    symbole: '☲',
+    chinois: 'Lí',
+    index: 5,
+    detail: 'Clarté, lumière et révélation'
+  },
+  {
+    numero: 'XX',
+    lame: 'Le Jugement',
+    principe: 'Vent',
+    symbole: '☴',
+    chinois: 'Xùn',
+    index: 3,
+    detail: 'Pénétration, appel et diffusion'
+  }
+];
+
+const WUXING_ARCANES = [
+  {
+    numero: 'IX',
+    lame: 'L’Ermite',
+    principe: 'Métal',
+    symbole: '金',
+    chinois: 'Jīn',
+    detail: 'Concentration, discernement et intériorité'
+  },
+  {
+    numero: 'X',
+    lame: 'La Roue de Fortune',
+    principe: 'Terre',
+    symbole: '土',
+    chinois: 'Tǔ',
+    detail: 'Centre, transformation et passage des cycles'
+  },
+  {
+    numero: 'XI',
+    lame: 'La Force',
+    principe: 'Bois',
+    symbole: '木',
+    chinois: 'Mù',
+    detail: 'Croissance, déploiement et maîtrise vivante'
+  },
+  {
+    numero: 'XII',
+    lame: 'Le Pendu',
+    principe: 'Eau',
+    symbole: '水',
+    chinois: 'Shuǐ',
+    detail: 'Descente, abandon et changement de perspective'
+  },
+  {
+    numero: 'XIII',
+    lame: 'L’Arcane sans nom',
+    principe: 'Feu',
+    symbole: '火',
+    chinois: 'Huǒ',
+    detail: 'Combustion, dépouillement et transformation'
+  }
+];
+
+const TAO_ARCANE = {
+  numero: 'XXI',
+  lame: 'Le Monde',
+  principe: 'Tao',
+  symbole: '道',
+  chinois: 'Dào',
+  detail:
+    'Principe englobant, accomplissement et unité du cycle'
+};
+
+
+// ─── TRIGRAMMES ET GRILLE DES HEXAGRAMMES ────────────────────────────────────
+
+const TRIGRAMS = [
+  { symbole: '☷', nom: 'Terre',    chinois: 'Kūn'  },
+  { symbole: '☶', nom: 'Montagne', chinois: 'Gèn'  },
+  { symbole: '☵', nom: 'Eau',      chinois: 'Kǎn'  },
+  { symbole: '☴', nom: 'Vent',     chinois: 'Xùn'  },
+  { symbole: '☳', nom: 'Tonnerre', chinois: 'Zhèn' },
+  { symbole: '☲', nom: 'Feu',      chinois: 'Lí'   },
+  { symbole: '☱', nom: 'Lac',      chinois: 'Duì'  },
+  { symbole: '☰', nom: 'Ciel',     chinois: 'Qián' }
+];
+
+const GRID = [
+  [2, 23, 8, 20, 16, 35, 45, 12],
+  [15, 52, 39, 53, 62, 56, 31, 33],
+  [7, 4, 29, 59, 40, 64, 47, 6],
+  [46, 18, 48, 57, 32, 50, 28, 44],
+  [24, 27, 3, 42, 51, 21, 17, 25],
+  [36, 22, 63, 37, 55, 30, 49, 13],
+  [19, 41, 60, 61, 54, 38, 58, 10],
+  [11, 26, 5, 9, 34, 14, 43, 1]
+];
+
+
+// ─── OUTILS ──────────────────────────────────────────────────────────────────
+
+function symboleHexagramme(n) {
+  return String.fromCodePoint(0x4DC0 + n - 1);
+}
+
+function positionHexagramme(n) {
+  for (let bas = 0; bas < 8; bas++) {
+    for (let haut = 0; haut < 8; haut++) {
+      if (GRID[bas][haut] === n) {
+        return { bas, haut };
+      }
+    }
+  }
+
+  return null;
+}
+
+function arcanePourTrigramme(index) {
+  return BAGUA_ARCANES.find(arcane => arcane.index === index);
+}
+
+function cardHTML(item, type, matchIndices = []) {
+  const estSelectionne =
+    type === 'bagua' && matchIndices.includes(item.index);
+
+  return `
+    <article
+      class="card ${estSelectionne ? 'match' : ''}"
+      ${type === 'bagua' ? `data-trigram="${item.index}"` : ''}
+    >
+      <span class="match-label">Hexagramme consulté</span>
+
+      <div class="card-symbol">${item.symbole}</div>
+      <div class="card-number">${item.numero}</div>
+      <div class="card-name">${item.lame}</div>
+      <div class="card-principle">${item.principe}</div>
+
+      <div class="card-detail">
+        ${item.chinois} · ${item.detail}
+      </div>
+    </article>
+  `;
+}
+
+
+// ─── RENDU DES CARTES ────────────────────────────────────────────────────────
+
+function renderCorrespondances(matchIndices = []) {
+  document.getElementById('baguaCards').innerHTML =
+    BAGUA_ARCANES
+      .map(arcane => cardHTML(arcane, 'bagua', matchIndices))
+      .join('');
+
+  document.getElementById('wuxingCards').innerHTML =
+    WUXING_ARCANES
+      .map(arcane => cardHTML(arcane, 'wuxing'))
+      .join('');
+
+  document.getElementById('taoCard').innerHTML =
+    `<article class="card tao-card">
+      <div class="card-symbol">${TAO_ARCANE.symbole}</div>
+      <div class="card-number">${TAO_ARCANE.numero}</div>
+      <div class="card-name">${TAO_ARCANE.lame}</div>
+      <div class="card-principle">${TAO_ARCANE.principe}</div>
+
+      <div class="card-detail">
+        ${TAO_ARCANE.chinois} · ${TAO_ARCANE.detail}
+      </div>
+    </article>`;
+}
+
+
+// ─── CONTEXTE D'UN HEXAGRAMME ────────────────────────────────────────────────
+
+function contextCardHTML(n, titre) {
+  const position = positionHexagramme(n);
+
+  if (!position) {
+    return '';
+  }
+
+  const bas = TRIGRAMS[position.bas];
+  const haut = TRIGRAMS[position.haut];
+
+  const arcaneBas = arcanePourTrigramme(position.bas);
+  const arcaneHaut = arcanePourTrigramme(position.haut);
+
+  return `
+    <div class="context-card">
+
+      <div class="context-symbol">
+        ${symboleHexagramme(n)}
+      </div>
+
+      <div class="context-number">
+        ${titre} · Hexagramme ${n}
+      </div>
+
+      <div class="context-trigrams">
+        Intérieur :
+        ${bas.symbole} ${bas.nom}
+        → <strong>${arcaneBas.lame}</strong>
+        <br>
+
+        Extérieur :
+        ${haut.symbole} ${haut.nom}
+        → <strong>${arcaneHaut.lame}</strong>
+      </div>
+
+    </div>
+  `;
+}
+
+function afficherContexte() {
+  const params = new URLSearchParams(location.search);
+
+  const hex = parseInt(params.get('hex'), 10);
+  const vers = parseInt(params.get('vers'), 10);
+
+  const hexValide = hex >= 1 && hex <= 64;
+  const versValide =
+    vers >= 1 &&
+    vers <= 64 &&
+    vers !== hex;
+
+  let cartes = '';
+  const trigrammesActifs = [];
+
+  if (hexValide) {
+    const position = positionHexagramme(hex);
+
+    cartes += contextCardHTML(hex, 'Principal');
+
+    trigrammesActifs.push(position.bas, position.haut);
+  }
+
+  if (hexValide && versValide) {
+    const positionRelative = positionHexagramme(vers);
+
+    cartes += contextCardHTML(vers, 'Relatif');
+
+    trigrammesActifs.push(
+      positionRelative.bas,
+      positionRelative.haut
+    );
+  }
+
+  renderCorrespondances([...new Set(trigrammesActifs)]);
+
+  if (cartes) {
+    document
+      .getElementById('contextPanel')
+      .classList.add('visible');
+
+    document.getElementById('contextHexagrams').innerHTML =
+      cartes;
+  }
+
+  // Conserve le tirage dans les liens de retour.
+  const table = new URL(TABLE_URL);
+  const oracle = new URL(ORACLE_URL);
+
+  if (hexValide) {
+    table.searchParams.set('hex', hex);
+    oracle.searchParams.set('hex', hex);
+  }
+
+  if (hexValide && versValide) {
+    table.searchParams.set('vers', vers);
+    oracle.searchParams.set('vers', vers);
+  }
+
+  document.getElementById('tableLink').href =
+    table.toString();
+
+  document.getElementById('oracleLink').href =
+    oracle.toString();
+}
+
+afficherContexte();
+</script>
+
+</body>
+</html>
 
