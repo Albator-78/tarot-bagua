@@ -9,7 +9,7 @@
 
 <meta
   name="description"
-  content="Correspondances entre les 22 arcanes majeures du Tarot de Marseille, les huit trigrammes du Ba Gua, les cinq mouvements du Wu Xing et le Tao."
+  content="Correspondances entre les 22 arcanes majeures du Tarot de Marseille, les huit hexagrammes purs, les huit trigrammes du Ba Gua, les cinq mouvements du Wu Xing et le Tao."
 >
 
 <style>
@@ -366,17 +366,17 @@ h1 {
     <h1>Tarot de Marseille × Pensée chinoise</h1>
 
     <p class="subtitle">
-      Les 22 arcanes majeures, les huit trigrammes,
-      les cinq mouvements et le Tao
+      Les 22 arcanes majeures, les huit hexagrammes purs,
+      les huit trigrammes, les cinq mouvements et le Tao
     </p>
 
     <p class="intro">
-      Cette page présente les correspondances symboliques utilisées
-      par la Table périodique des hexagrammes et par l’Oracle Yi Ching.
-      Les huit premières arcanes majeures demeurent associées aux
-      huit hexagrammes purs dans la table. Les quatorze autres arcanes
-      forment ici un second ensemble : huit trigrammes, cinq mouvements
-      et le Tao comme principe englobant.
+      Cette page présente l’architecture complète des correspondances
+      symboliques utilisées par la Table périodique des hexagrammes et par
+      l’Oracle Yi Ching. Les huit premières arcanes majeures incarnent les
+      huit hexagrammes purs (trigrammes doubles), tandis que les quatorze
+      autres arcanes déploient les huit trigrammes, les cinq mouvements et
+      le Tao comme principe englobant.
     </p>
   </header>
 
@@ -384,6 +384,18 @@ h1 {
   <section class="context-panel" id="contextPanel">
     <div class="context-title">Correspondance avec l’hexagramme consulté</div>
     <div class="context-hexagrams" id="contextHexagrams"></div>
+  </section>
+
+  <!-- 8 HEXAGRAMMES PURS (TRIGRAMMES DOUBLES) -->
+  <section class="section">
+    <h2 class="section-title">Les huit hexagrammes purs (trigrammes doubles)</h2>
+
+    <p class="section-text">
+      Les arcanes I à VIII incarnent les huit figures redoublées du Yi Ching,
+      où chaque trigramme fondamental se superpose à lui-même.
+    </p>
+
+    <div class="cards" id="pursCards"></div>
   </section>
 
   <!-- BA GUA -->
@@ -459,7 +471,98 @@ const ORACLE_URL =
   'https://albator-78.github.io/oracle-complet-yiking/';
 
 
-// ─── DONNÉES DES 14 ARCANES ─────────────────────────────────────────────────
+// ─── DONNÉES DES 22 ARCANES ─────────────────────────────────────────────────
+
+const PURS_ARCANES = [
+  {
+    numero: 'I',
+    lame: 'Le Bateleur',
+    principe: 'Ciel sur Ciel',
+    symbole: '䷀',
+    chinois: 'Qián · Hex. 1',
+    hex: 1,
+    geometry: 'sun',
+    accent: '#9b7d2e',
+    detail: 'Le Créateur, impulsion initiale et puissance pure'
+  },
+  {
+    numero: 'II',
+    lame: 'La Papesse',
+    principe: 'Terre sur Terre',
+    symbole: '䷁',
+    chinois: 'Kūn · Hex. 2',
+    hex: 2,
+    geometry: 'moon',
+    accent: '#6d4c2f',
+    detail: 'Le Réceptif, matrice silencieuse et gestation'
+  },
+  {
+    numero: 'III',
+    lame: 'L’Impératrice',
+    principe: 'Tonnerre sur Tonnerre',
+    symbole: '䷲',
+    chinois: 'Zhèn · Hex. 51',
+    hex: 51,
+    geometry: 'lightning',
+    accent: '#8a2b17',
+    detail: 'L’Éveilleur, jaillissement et fécondité créatrice'
+  },
+  {
+    numero: 'IV',
+    lame: 'L’Empereur',
+    principe: 'Vent sur Vent',
+    symbole: '䷸',
+    chinois: 'Xùn · Hex. 57',
+    hex: 57,
+    geometry: 'square',
+    accent: '#4a6741',
+    detail: 'Le Doux, pénétration ordonnée et souveraineté'
+  },
+  {
+    numero: 'V',
+    lame: 'Le Pape',
+    principe: 'Eau sur Eau',
+    symbole: '䷜',
+    chinois: 'Kǎn · Hex. 29',
+    hex: 29,
+    geometry: 'waves',
+    accent: '#284664',
+    detail: 'L’Insondable, transmission et traversée des profondeurs'
+  },
+  {
+    numero: 'VI',
+    lame: 'L’Amoureux',
+    principe: 'Feu sur Feu',
+    symbole: '䷝',
+    chinois: 'Lí · Hex. 30',
+    hex: 30,
+    geometry: 'flame',
+    accent: '#a84314',
+    detail: 'Ce qui s’attache, discernement et rayonnement du cœur'
+  },
+  {
+    numero: 'VII',
+    lame: 'Le Chariot',
+    principe: 'Montagne sur Montagne',
+    symbole: '䷳',
+    chinois: 'Gèn · Hex. 52',
+    hex: 52,
+    geometry: 'mountain',
+    accent: '#7a0000',
+    detail: 'L’Immobilisation, axe intérieur et maîtrise de la direction'
+  },
+  {
+    numero: 'VIII',
+    lame: 'La Justice',
+    principe: 'Lac sur Lac',
+    symbole: '䷹',
+    chinois: 'Duì · Hex. 58',
+    hex: 58,
+    geometry: 'balance',
+    accent: '#2c5d73',
+    detail: 'Le Joyeux, justesse de l’échange et équilibre'
+  }
+];
 
 const BAGUA_ARCANES = [
   {
@@ -633,9 +736,15 @@ function getGeometrySVG(type, color) {
     case 'square':
       return `<rect x="54" y="139" width="92" height="92" ${stroke}/>
               <rect x="68" y="153" width="64" height="64" transform="rotate(45 100 185)" ${stroke}/>`;
+    case 'waves':
+      return `<path d="M40 165 Q70 145 100 165 T160 165 M40 185 Q70 165 100 185 T160 185 M40 205 Q70 185 100 205 T160 205" ${stroke}/>`;
     case 'mountain':
       return `<polygon points="100,130 160,230 40,230" ${stroke}/>
               <line x1="65" y1="190" x2="135" y2="190" ${stroke}/>`;
+    case 'balance':
+      return `<circle cx="100" cy="185" r="54" ${stroke}/>
+              <line x1="46" y1="185" x2="154" y2="185" ${stroke}/>
+              <line x1="100" y1="131" x2="100" y2="239" ${stroke}/>`;
     case 'flame':
       return `<polygon points="100,125 148,225 52,225" ${stroke}/>
               <polygon points="100,235 142,150 58,150" stroke="${color}" stroke-width="1" fill="none" opacity="0.22"/>`;
@@ -695,14 +804,14 @@ function createCardSVG(item) {
       <!-- Motif géométrique central -->
       ${getGeometrySVG(item.geometry, item.accent)}
 
-      <!-- Symbole chinois central (Trigramme / Wu Xing / Tao) -->
+      <!-- Symbole chinois central (Hexagramme / Trigramme / Wu Xing / Tao) -->
       <text x="100" y="203" text-anchor="middle" font-family="serif" font-size="56" fill="#2c1810">
         ${item.symbole}
       </text>
 
       <!-- Sous-titre chinois discret -->
-      <text x="100" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="${item.accent}" letter-spacing="0.6">
-        ${item.principe} · ${item.chinois}
+      <text x="100" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="${item.accent}" letter-spacing="0.5">
+        ${item.chinois}
       </text>
 
       <!-- Cartouche inférieur (Nom de l'arcane) -->
@@ -762,14 +871,20 @@ function arcanePourTrigramme(index) {
   return BAGUA_ARCANES.find(arcane => arcane.index === index);
 }
 
-function cardHTML(item, type, matchIndices = []) {
+function arcanePurPourHexagramme(n) {
+  return PURS_ARCANES.find(arcane => arcane.hex === n);
+}
+
+function cardHTML(item, type, matchIndices = [], matchHexes = []) {
   const estSelectionne =
-    type === 'bagua' && matchIndices.includes(item.index);
+    (type === 'bagua' && matchIndices.includes(item.index)) ||
+    (type === 'purs' && matchHexes.includes(item.hex));
 
   return `
     <article
       class="card ${estSelectionne ? 'match' : ''}"
       ${type === 'bagua' ? `data-trigram="${item.index}"` : ''}
+      ${type === 'purs' ? `data-hex="${item.hex}"` : ''}
     >
       <span class="match-label">Hexagramme consulté</span>
 
@@ -777,7 +892,7 @@ function cardHTML(item, type, matchIndices = []) {
         ${createCardSVG(item)}
       </div>
 
-      <div class="card-principle">${item.principe} (${item.chinois})</div>
+      <div class="card-principle">${item.principe}</div>
 
       <div class="card-detail">
         ${item.detail}
@@ -789,10 +904,15 @@ function cardHTML(item, type, matchIndices = []) {
 
 // ─── RENDU DES CARTES ────────────────────────────────────────────────────────
 
-function renderCorrespondances(matchIndices = []) {
+function renderCorrespondances(matchIndices = [], matchHexes = []) {
+  document.getElementById('pursCards').innerHTML =
+    PURS_ARCANES
+      .map(arcane => cardHTML(arcane, 'purs', matchIndices, matchHexes))
+      .join('');
+
   document.getElementById('baguaCards').innerHTML =
     BAGUA_ARCANES
-      .map(arcane => cardHTML(arcane, 'bagua', matchIndices))
+      .map(arcane => cardHTML(arcane, 'bagua', matchIndices, matchHexes))
       .join('');
 
   document.getElementById('wuxingCards').innerHTML =
@@ -829,6 +949,11 @@ function contextCardHTML(n, titre) {
 
   const arcaneBas = arcanePourTrigramme(position.bas);
   const arcaneHaut = arcanePourTrigramme(position.haut);
+  const arcanePur = arcanePurPourHexagramme(n);
+
+  const mentionPur = arcanePur
+    ? `<br>Hexagramme pur : <strong>${arcanePur.numero} · ${arcanePur.lame}</strong>`
+    : '';
 
   return `
     <div class="context-card">
@@ -850,6 +975,7 @@ function contextCardHTML(n, titre) {
         Extérieur :
         ${haut.symbole} ${haut.nom}
         → <strong>${arcaneHaut.lame}</strong>
+        ${mentionPur}
       </div>
 
     </div>
@@ -870,6 +996,7 @@ function afficherContexte() {
 
   let cartes = '';
   const trigrammesActifs = [];
+  const hexesActifs = [];
 
   if (hexValide) {
     const position = positionHexagramme(hex);
@@ -877,6 +1004,7 @@ function afficherContexte() {
     cartes += contextCardHTML(hex, 'Principal');
 
     trigrammesActifs.push(position.bas, position.haut);
+    hexesActifs.push(hex);
   }
 
   if (hexValide && versValide) {
@@ -888,9 +1016,10 @@ function afficherContexte() {
       positionRelative.bas,
       positionRelative.haut
     );
+    hexesActifs.push(vers);
   }
 
-  renderCorrespondances([...new Set(trigrammesActifs)]);
+  renderCorrespondances([...new Set(trigrammesActifs)], hexesActifs);
 
   if (cartes) {
     document
