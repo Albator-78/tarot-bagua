@@ -149,7 +149,7 @@ h1 {
 }
 
 .section {
-  margin-top: 30px;
+  margin-top: 34px;
 }
 
 .section-title {
@@ -161,7 +161,7 @@ h1 {
 
 .section-text {
   max-width: 740px;
-  margin: 0 auto 17px;
+  margin: 0 auto 20px;
   color: var(--muted);
   text-align: center;
   line-height: 1.65;
@@ -170,51 +170,54 @@ h1 {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .card {
   position: relative;
-  min-height: 195px;
-  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 12px 16px;
 
-  border: 1px solid rgba(155, 125, 46, 0.4);
-  border-radius: 7px;
+  border: 1px solid rgba(155, 125, 46, 0.45);
+  border-radius: 8px;
 
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.75),
-      rgba(236, 218, 177, 0.45)
+      rgba(255, 255, 255, 0.8),
+      rgba(236, 218, 177, 0.48)
     );
 
   text-align: center;
   transition:
-    transform 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--light-gold);
-  box-shadow: 0 8px 24px rgba(75, 45, 12, 0.16);
+  box-shadow: 0 8px 24px rgba(75, 45, 12, 0.18);
 }
 
 .card.match {
   border: 3px solid var(--light-gold);
   box-shadow:
-    0 0 0 3px rgba(212, 175, 55, 0.18),
-    0 10px 28px rgba(95, 60, 10, 0.22);
+    0 0 0 3px rgba(212, 175, 55, 0.22),
+    0 10px 28px rgba(95, 60, 10, 0.25);
 }
 
 .match-label {
   display: none;
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
 
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 12px;
 
   background: var(--red);
@@ -223,60 +226,55 @@ h1 {
   font-size: 0.68rem;
   font-weight: bold;
   letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .card.match .match-label {
   display: inline-block;
 }
 
-.card-symbol {
-  min-height: 59px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #5c3a10;
-  font-size: 3.3rem;
-  line-height: 1;
+/* Visuel SVG de la lame de Tarot */
+.tarot-svg-wrapper {
+  width: 100%;
+  max-width: 155px;
+  aspect-ratio: 1 / 1.85;
+  margin: 2px auto 12px;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(44, 24, 16, 0.22);
 }
 
-.card-number {
-  color: var(--gold);
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
-  margin-top: 7px;
-}
-
-.card-name {
-  color: var(--red);
-  font-size: 1.12rem;
-  font-weight: bold;
-  margin-top: 5px;
+.tarot-svg-wrapper svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .card-principle {
-  margin-top: 10px;
-  color: #5c3a10;
+  color: var(--red);
+  font-size: 1.05rem;
   font-weight: bold;
 }
 
 .card-detail {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-style: italic;
-  margin-top: 4px;
+  margin-top: 5px;
   line-height: 1.45;
 }
 
+/* Carte du Monde (Tao) */
 .tao-card {
-  max-width: 560px;
-  min-height: auto;
+  max-width: 340px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 20px 18px;
+  border-width: 2px;
+  border-color: var(--gold);
 }
 
-.tao-card .card-symbol {
-  font-size: 4.4rem;
+.tao-card .tarot-svg-wrapper {
+  max-width: 175px;
 }
 
 .navigation {
@@ -329,20 +327,15 @@ h1 {
 
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 10px;
   }
 
   .card {
-    min-height: 180px;
-    padding: 13px 8px;
+    padding: 11px 8px 13px;
   }
 
-  .card-symbol {
-    font-size: 2.7rem;
-  }
-
-  .card-name {
-    font-size: 0.95rem;
+  .tarot-svg-wrapper {
+    max-width: 130px;
   }
 
   .card-detail {
@@ -362,71 +355,6 @@ h1 {
     scroll-behavior: auto !important;
   }
 }
-  
-
-  .tarot-section-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 1.4rem;
-    margin: 1.5rem 0 2.5rem 0;
-  }
-
-  .tarot-card-item {
-    background: rgba(22, 25, 32, 0.85);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    border-radius: 12px;
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .tarot-card-item:hover {
-    transform: translateY(-5px);
-    border-color: #d4af37;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-
-  .tarot-svg-wrapper {
-    width: 100%;
-    aspect-ratio: 1 / 1.85;
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-  }
-
-  .tarot-svg-wrapper svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .tarot-card-meta {
-    margin-top: 0.7rem;
-    text-align: center;
-    width: 100%;
-  }
-
-  .tarot-card-sub {
-    font-size: 0.82rem;
-    color: #d4af37;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-
-  .tarot-card-desc {
-    font-size: 0.76rem;
-    color: #b0b6c2;
-    margin-top: 0.25rem;
-    line-height: 1.35;
-  }
-
-  /* Mise en valeur spéciale pour Le Monde (Tao) */
-  .tarot-tao-container {
-    max-width: 240px;
-    margin: 1.5rem auto;
-  }
 </style>
 </head>
 
@@ -461,7 +389,6 @@ h1 {
   <!-- BA GUA -->
   <section class="section">
     <h2 class="section-title">Les huit trigrammes du Ba Gua</h2>
-      <div id="grid-bagua" class="tarot-section-grid"></div>
 
     <p class="section-text">
       Chaque lame représente ici la manifestation symbolique
@@ -474,7 +401,6 @@ h1 {
   <!-- WU XING -->
   <section class="section">
     <h2 class="section-title">Les cinq mouvements du Wu Xing</h2>
-      <div id="grid-wuxing" class="tarot-section-grid"></div>
 
     <p class="section-text">
       Les arcanes IX à XIII expriment les cinq mouvements :
@@ -487,7 +413,6 @@ h1 {
   <!-- TAO -->
   <section class="section">
     <h2 class="section-title">Le principe englobant</h2>
-      <div id="grid-tao" class="tarot-tao-container"></div>
 
     <p class="section-text">
       Le Monde n’est pas placé comme un élément supplémentaire.
@@ -544,6 +469,8 @@ const BAGUA_ARCANES = [
     symbole: '☰',
     chinois: 'Qián',
     index: 7,
+    geometry: 'sun',
+    accent: '#9b7d2e',
     detail: 'Force créatrice, mouvement et origine'
   },
   {
@@ -553,6 +480,8 @@ const BAGUA_ARCANES = [
     symbole: '☷',
     chinois: 'Kūn',
     index: 0,
+    geometry: 'square',
+    accent: '#6d4c2f',
     detail: 'Réceptivité, union et transformation'
   },
   {
@@ -562,6 +491,8 @@ const BAGUA_ARCANES = [
     symbole: '☶',
     chinois: 'Gèn',
     index: 1,
+    geometry: 'mountain',
+    accent: '#7a0000',
     detail: 'Arrêt, densité et puissance contenue'
   },
   {
@@ -571,6 +502,8 @@ const BAGUA_ARCANES = [
     symbole: '☳',
     chinois: 'Zhèn',
     index: 4,
+    geometry: 'lightning',
+    accent: '#8a2b17',
     detail: 'Choc, ébranlement et réveil'
   },
   {
@@ -580,6 +513,8 @@ const BAGUA_ARCANES = [
     symbole: '☱',
     chinois: 'Duì',
     index: 6,
+    geometry: 'star',
+    accent: '#2c5d73',
     detail: 'Joie, ouverture et échange'
   },
   {
@@ -589,6 +524,8 @@ const BAGUA_ARCANES = [
     symbole: '☵',
     chinois: 'Kǎn',
     index: 2,
+    geometry: 'moon',
+    accent: '#284664',
     detail: 'Profondeur, passage et inconscient'
   },
   {
@@ -598,6 +535,8 @@ const BAGUA_ARCANES = [
     symbole: '☲',
     chinois: 'Lí',
     index: 5,
+    geometry: 'flame',
+    accent: '#a84314',
     detail: 'Clarté, lumière et révélation'
   },
   {
@@ -607,6 +546,8 @@ const BAGUA_ARCANES = [
     symbole: '☴',
     chinois: 'Xùn',
     index: 3,
+    geometry: 'spiral',
+    accent: '#4a6741',
     detail: 'Pénétration, appel et diffusion'
   }
 ];
@@ -618,6 +559,8 @@ const WUXING_ARCANES = [
     principe: 'Métal',
     symbole: '金',
     chinois: 'Jīn',
+    geometry: 'hexagon',
+    accent: '#54646e',
     detail: 'Concentration, discernement et intériorité'
   },
   {
@@ -626,6 +569,8 @@ const WUXING_ARCANES = [
     principe: 'Terre',
     symbole: '土',
     chinois: 'Tǔ',
+    geometry: 'wheel',
+    accent: '#8c6b23',
     detail: 'Centre, transformation et passage des cycles'
   },
   {
@@ -634,6 +579,8 @@ const WUXING_ARCANES = [
     principe: 'Bois',
     symbole: '木',
     chinois: 'Mù',
+    geometry: 'vesica',
+    accent: '#3e6638',
     detail: 'Croissance, déploiement et maîtrise vivante'
   },
   {
@@ -642,6 +589,8 @@ const WUXING_ARCANES = [
     principe: 'Eau',
     symbole: '水',
     chinois: 'Shuǐ',
+    geometry: 'inverted',
+    accent: '#274e72',
     detail: 'Descente, abandon et changement de perspective'
   },
   {
@@ -650,6 +599,8 @@ const WUXING_ARCANES = [
     principe: 'Feu',
     symbole: '火',
     chinois: 'Huǒ',
+    geometry: 'diamond',
+    accent: '#7a0000',
     detail: 'Combustion, dépouillement et transformation'
   }
 ];
@@ -660,9 +611,108 @@ const TAO_ARCANE = {
   principe: 'Tao',
   symbole: '道',
   chinois: 'Dào',
+  geometry: 'mandorla',
+  accent: '#7a0000',
   detail:
     'Principe englobant, accomplissement et unité du cycle'
 };
+
+
+// ─── MOTEUR DE GÉNÉRATION SVG ────────────────────────────────────────────────
+
+function getGeometrySVG(type, color) {
+  const stroke = `stroke="${color}" stroke-width="1.6" fill="none" opacity="0.32"`;
+  switch (type) {
+    case 'sun':
+      return `<circle cx="100" cy="185" r="46" ${stroke}/>
+              <circle cx="100" cy="185" r="62" stroke="${color}" stroke-width="1" stroke-dasharray="4 4" fill="none" opacity="0.4"/>`;
+    case 'moon':
+      return `<path d="M112 135 A52 52 0 1 0 112 235 A40 40 0 1 1 112 135 Z" ${stroke}/>`;
+    case 'star':
+      return `<polygon points="100,125 116,168 162,168 125,195 138,238 100,212 62,238 75,195 38,168 84,168" ${stroke}/>`;
+    case 'square':
+      return `<rect x="54" y="139" width="92" height="92" ${stroke}/>
+              <rect x="68" y="153" width="64" height="64" transform="rotate(45 100 185)" ${stroke}/>`;
+    case 'mountain':
+      return `<polygon points="100,130 160,230 40,230" ${stroke}/>
+              <line x1="65" y1="190" x2="135" y2="190" ${stroke}/>`;
+    case 'flame':
+      return `<polygon points="100,125 148,225 52,225" ${stroke}/>
+              <polygon points="100,235 142,150 58,150" stroke="${color}" stroke-width="1" fill="none" opacity="0.22"/>`;
+    case 'wheel':
+      return `<circle cx="100" cy="185" r="55" ${stroke}/>
+              <circle cx="100" cy="185" r="22" ${stroke}/>
+              <line x1="100" y1="130" x2="100" y2="240" ${stroke}/>
+              <line x1="45" y1="185" x2="155" y2="185" ${stroke}/>
+              <line x1="61" y1="146" x2="139" y2="224" ${stroke}/>
+              <line x1="139" y1="146" x2="61" y2="224" ${stroke}/>`;
+    case 'hexagon':
+      return `<polygon points="100,128 150,156 150,214 100,242 50,214 50,156" ${stroke}/>`;
+    case 'vesica':
+      return `<circle cx="82" cy="185" r="44" ${stroke}/>
+              <circle cx="118" cy="185" r="44" ${stroke}/>`;
+    case 'inverted':
+      return `<polygon points="100,240 152,145 48,145" ${stroke}/>
+              <circle cx="100" cy="178" r="24" ${stroke}/>`;
+    case 'diamond':
+      return `<polygon points="100,122 154,185 100,248 46,185" ${stroke}/>`;
+    case 'lightning':
+      return `<polyline points="112,125 78,185 115,185 86,245" ${stroke}/>`;
+    case 'spiral':
+      return `<circle cx="100" cy="185" r="56" stroke-dasharray="8 6" ${stroke}/>
+              <circle cx="100" cy="185" r="36" stroke-dasharray="5 5" ${stroke}/>`;
+    case 'mandorla':
+      return `<ellipse cx="100" cy="185" rx="46" ry="72" ${stroke}/>
+              <circle cx="100" cy="185" r="64" stroke="${color}" stroke-width="1.2" stroke-dasharray="3 3" fill="none" opacity="0.35"/>`;
+    default:
+      return `<circle cx="100" cy="185" r="50" ${stroke}/>`;
+  }
+}
+
+function createCardSVG(item) {
+  const isTao = item.principe === 'Tao';
+  const isMat = item.numero === 'Le Mat';
+  const topLabel = isMat ? 'SANS NOMBRE' : item.numero;
+  const topSize = isMat ? '12.5' : '20';
+  const nameSize = item.lame.length > 15 ? '11.5' : '13.5';
+  const borderColor = isTao ? '#7a0000' : '#2c1810';
+
+  return `
+    <svg viewBox="0 0 200 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${item.numero} - ${item.lame}">
+      <!-- Fond parchemin gravure -->
+      <rect width="200" height="370" fill="#f7efdc" />
+
+      <!-- Double cadre traditionnel Tarot de Marseille -->
+      <rect x="8" y="8" width="184" height="354" fill="none" stroke="${borderColor}" stroke-width="2.5"/>
+      <rect x="13" y="13" width="174" height="344" fill="none" stroke="#9b7d2e" stroke-width="1" opacity="0.85"/>
+
+      <!-- Cartouche supérieur (Chiffre romain) -->
+      <line x1="13" y1="48" x2="187" y2="48" stroke="${borderColor}" stroke-width="1.5"/>
+      <text x="100" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${topSize}" font-weight="bold" fill="#2c1810" letter-spacing="1.8">
+        ${topLabel}
+      </text>
+
+      <!-- Motif géométrique central -->
+      ${getGeometrySVG(item.geometry, item.accent)}
+
+      <!-- Symbole chinois central (Trigramme / Wu Xing / Tao) -->
+      <text x="100" y="203" text-anchor="middle" font-family="serif" font-size="56" fill="#2c1810">
+        ${item.symbole}
+      </text>
+
+      <!-- Sous-titre chinois discret -->
+      <text x="100" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="${item.accent}" letter-spacing="0.6">
+        ${item.principe} · ${item.chinois}
+      </text>
+
+      <!-- Cartouche inférieur (Nom de l'arcane) -->
+      <line x1="13" y1="316" x2="187" y2="316" stroke="${borderColor}" stroke-width="1.5"/>
+      <text x="100" y="343" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="${nameSize}" font-weight="bold" fill="#7a0000" letter-spacing="0.8">
+        ${item.lame.toUpperCase()}
+      </text>
+    </svg>
+  `;
+}
 
 
 // ─── TRIGRAMMES ET GRILLE DES HEXAGRAMMES ────────────────────────────────────
@@ -723,13 +773,14 @@ function cardHTML(item, type, matchIndices = []) {
     >
       <span class="match-label">Hexagramme consulté</span>
 
-      <div class="card-symbol">${item.symbole}</div>
-      <div class="card-number">${item.numero}</div>
-      <div class="card-name">${item.lame}</div>
-      <div class="card-principle">${item.principe}</div>
+      <div class="tarot-svg-wrapper">
+        ${createCardSVG(item)}
+      </div>
+
+      <div class="card-principle">${item.principe} (${item.chinois})</div>
 
       <div class="card-detail">
-        ${item.chinois} · ${item.detail}
+        ${item.detail}
       </div>
     </article>
   `;
@@ -751,13 +802,14 @@ function renderCorrespondances(matchIndices = []) {
 
   document.getElementById('taoCard').innerHTML =
     `<article class="card tao-card">
-      <div class="card-symbol">${TAO_ARCANE.symbole}</div>
-      <div class="card-number">${TAO_ARCANE.numero}</div>
-      <div class="card-name">${TAO_ARCANE.lame}</div>
-      <div class="card-principle">${TAO_ARCANE.principe}</div>
+      <div class="tarot-svg-wrapper">
+        ${createCardSVG(TAO_ARCANE)}
+      </div>
+
+      <div class="card-principle">${TAO_ARCANE.principe} (${TAO_ARCANE.chinois})</div>
 
       <div class="card-detail">
-        ${TAO_ARCANE.chinois} · ${TAO_ARCANE.detail}
+        ${TAO_ARCANE.detail}
       </div>
     </article>`;
 }
@@ -872,17 +924,5 @@ function afficherContexte() {
 
 afficherContexte();
 </script>
-  <!-- Vos scripts existants (ex: lecture des paramètres URL de l'Oracle) -->
-
-  <!-- Moteur SVG Tarot -->
-  <script>
-    (function() {
-      // ... tout le code JavaScript ...
-    })();
-  </script>
 </body>
 </html>
-
-</body>
-</html>
-
